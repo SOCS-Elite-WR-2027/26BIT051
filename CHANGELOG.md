@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cced0f8] - 2026-12-31 13:15:54 IST
+
+- **Progression**: `a662ecf` --> `cced0f8`
+- **Old Commit Hash**: `a662ecf`
+- **New Commit Hash**: `cced0f8`
+- **Timestamp (IST)**: `2026-12-31 13:15:54 IST`
+- **Commit Message**: `docs(source): update Source-Code README for Gapora features`
+
+### Progression Summary
+Updated the Source-Code README to describe the completed Gapora app features.
+Documented run, test, and release APK build commands for developers.
+Refreshed the structure section to include services/local storage responsibilities.
+This keeps project documentation aligned with the implemented app.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [baad911] - 2026-12-31 13:15:53 IST
 
 - **Progression**: `4ede6b1` --> `baad911`
