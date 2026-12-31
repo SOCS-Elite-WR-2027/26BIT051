@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c55b5ce] - 2026-12-31 13:15:57 IST
+
+- **Progression**: `b498d7d` --> `c55b5ce`
+- **Old Commit Hash**: `b498d7d`
+- **New Commit Hash**: `c55b5ce`
+- **Timestamp (IST)**: `2026-12-31 13:15:57 IST`
+- **Commit Message**: `chore(git): ignore local APK and AAB release binaries`
+
+### Progression Summary
+Updated .gitignore to ignore local APK/AAB binaries under apk/.
+Added an explicit ignore rule for Source-Code/build/ outputs.
+This prevents accidental commits of large generated release artifacts.
+Source documentation remains tracked while binaries stay local.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [7d1455f] - 2026-12-31 13:15:55 IST
 
 - **Progression**: `ca5535e` --> `7d1455f`
