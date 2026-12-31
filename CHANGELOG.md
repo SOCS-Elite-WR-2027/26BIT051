@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5572311] - 2026-12-31 13:32:00 IST
+
+- **Progression**: `c163a43` --> `5572311`
+- **Old Commit Hash**: `c163a43`
+- **New Commit Hash**: `5572311`
+- **Timestamp (IST)**: `2026-12-31 13:32:00 IST`
+- **Commit Message**: `build(deps): add url_launcher for official service links`
+
+### Progression Summary
+Added url_launcher dependency for opening official government service websites.
+Updated Android manifest queries to allow launching external https links.
+Updated lockfile with resolved plugin dependencies.
+This enables the Services screen to open official portals safely.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit adds link-launch dependencies/config only and does not include keylogger logs.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [c55b5ce] - 2026-12-31 13:15:57 IST
 
 - **Progression**: `b498d7d` --> `c55b5ce`
