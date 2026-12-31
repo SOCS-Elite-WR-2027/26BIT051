@@ -1,20 +1,21 @@
-# Source-Code/
+﻿# Gapora
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+Gapora is a Flutter-based citizen assist app that helps users find government services and manage documents.
 
-```powershell
-cd Source-Code
+## Run
+
+`ash
 flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
-```
+flutter run
+`
 
-## Starting a new project here
+## Structure
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+- lib/core/ - shared core utilities/constants
+- lib/models/ - data models
+- lib/routes/ - app routing
+- lib/screens/ - app screens
+- lib/services/ - service/data layers
+- lib/theme/ - app theme
+- lib/utils/ - helpers (responsive layout, etc.)
+- lib/widgets/ - reusable UI widgets

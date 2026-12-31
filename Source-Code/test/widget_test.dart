@@ -1,13 +1,16 @@
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rainwater_calculator/app.dart';
+import 'package:gapora/app.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('Gapora app shell renders main tabs', (tester) async {
+    await tester.pumpWidget(const GaporaApp());
+
+    expect(find.text('Gapora'), findsWidgets);
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Services'), findsWidgets);
+    expect(find.text('Gap Check'), findsWidgets);
+    expect(find.text('Checklist'), findsWidgets);
+    expect(find.text('Help'), findsWidgets);
   });
 }
