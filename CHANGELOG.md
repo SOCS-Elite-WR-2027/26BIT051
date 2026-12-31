@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [82377e8] - 2026-12-31 13:32:22 IST
+
+- **Progression**: `5589a6c` --> `82377e8`
+- **Old Commit Hash**: `5589a6c`
+- **New Commit Hash**: `82377e8`
+- **Timestamp (IST)**: `2026-12-31 13:32:22 IST`
+- **Commit Message**: `feat(services): add official government links to services`
+
+### Progression Summary
+Added official government website links for each service in the catalog.
+Updated service details to show an Open official website action.
+Kept existing search/filter behavior while improving service usefulness.
+This helps users move from discovery to official application portals.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit updates service data/UI only and does not include keylogger logs.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [5572311] - 2026-12-31 13:32:00 IST
 
 - **Progression**: `c163a43` --> `5572311`
