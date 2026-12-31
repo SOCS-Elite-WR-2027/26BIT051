@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [594fd77] - 2026-12-31 13:15:52 IST
+
+- **Progression**: `814b1cf` --> `594fd77`
+- **Old Commit Hash**: `814b1cf`
+- **New Commit Hash**: `594fd77`
+- **Timestamp (IST)**: `2026-12-31 13:15:52 IST`
+- **Commit Message**: `test(app): stabilize widget test for checklist storage`
+
+### Progression Summary
+Updated the widget test to initialize mocked SharedPreferences values.
+This stabilizes app startup during tests because Checklist storage loads on launch.
+The existing splash-to-shell navigation assertions were preserved.
+Flutter analyze and widget tests pass with the updated setup.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [047a656] - 2026-12-31 13:15:51 IST
 
 - **Progression**: `78358d9` --> `047a656`
