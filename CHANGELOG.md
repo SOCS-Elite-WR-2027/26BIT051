@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [df64583] - 2026-12-31 13:32:42 IST
+
+- **Progression**: `db890f2` --> `df64583`
+- **Old Commit Hash**: `db890f2`
+- **New Commit Hash**: `df64583`
+- **Timestamp (IST)**: `2026-12-31 13:32:42 IST`
+- **Commit Message**: `feat(i18n): add Tamil-English toggle and localize screens`
+
+### Progression Summary
+Added a simple language controller with English/Tamil support and EN/தமிழ் toggle on Home.
+Wired language scope into the app and localized navigation labels.
+Localized key UI text across Home, Checklist, Gap Checker, and Help screens.
+This makes the app switchable between Tamil and English without breaking existing flows.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit adds language support/UI localization only and does not include keylogger logs.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [82377e8] - 2026-12-31 13:32:22 IST
 
 - **Progression**: `5589a6c` --> `82377e8`
