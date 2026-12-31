@@ -1,5 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../core/language/language_scope.dart';
 import '../models/service_item.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/responsive_page.dart';
@@ -48,8 +50,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
     }).toList();
   }
 
+  Future<void> _openLink(ServiceItem item) async {
+    final uri = Uri.parse(item.link);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
   void _showDetails(ServiceItem item) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.of(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -102,19 +110,28 @@ class _ServicesScreenState extends State<ServicesScreen> {
               const SizedBox(height: 16),
               Text(item.description, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const SizedBox(height: 16),
-              Text('How to get started', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              Text(lang.t('how_to_get_started'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
-              _step(theme, '1', 'Check eligibility and required documents.'),
+              _step(theme, '1', lang.t('step1_service')),
               const SizedBox(height: 8),
-              _step(theme, '2', 'Use Gap Checker to find missing items.'),
+              _step(theme, '2', lang.t('step2_service')),
               const SizedBox(height: 8),
-              _step(theme, '3', 'Track documents in Checklist before applying.'),
+              _step(theme, '3', lang.t('step3_service')),
               const SizedBox(height: 18),
               SizedBox(
                 width: double.infinity,
-                child: FilledButton(
+                child: FilledButton.icon(
+                  onPressed: () => _openLink(item),
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  label: Text(lang.t('official_link')),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Done'),
+                  child: Text(lang.t('done')),
                 ),
               ),
             ],
@@ -142,6 +159,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
     final width = MediaQuery.sizeOf(context).width;
     final crossAxisCount = width >= 1100
         ? 3
@@ -156,14 +174,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Services',
+            lang.t('services'),
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Search and explore government services.',
+            lang.t('explore_services_sub'),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -175,7 +193,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
               controller: _controller,
               onChanged: (value) => setState(() => _query = value),
               decoration: InputDecoration(
-                hintText: 'Search services (e.g. Aadhaar, scholarship, health)',
+                hintText: lang.t('search_services_example'),
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _query.isEmpty
                     ? null
@@ -203,7 +221,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text(category),
+                      label: Text(category == 'All' ? lang.t('all') : category),
                       selected: _selectedCategory == category,
                       onSelected: (_) => setState(() => _selectedCategory = category),
                     ),
@@ -213,7 +231,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            '${results.length} service${results.length == 1 ? '' : 's'} found',
+            ' ',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w500,
@@ -233,14 +251,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'No services found',
+                          lang.t('no_services_found'),
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Try a different keyword or category.',
+                          lang.t('try_different'),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

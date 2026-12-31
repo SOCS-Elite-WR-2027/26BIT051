@@ -6,6 +6,7 @@ class ServiceItem {
   final String description;
   final String category;
   final IconData icon;
+  final String link;
   final List<String> keywords;
 
   const ServiceItem({
@@ -14,6 +15,7 @@ class ServiceItem {
     required this.description,
     required this.category,
     required this.icon,
+    required this.link,
     this.keywords = const [],
   });
 }
@@ -26,6 +28,7 @@ class ServiceCatalog {
       description: 'Update details, download Aadhaar, and check status.',
       category: 'Identity & IDs',
       icon: Icons.badge_outlined,
+      link: 'https://uidai.gov.in',
       keywords: ['id', 'identity', 'aadhaar', 'uid'],
     ),
     ServiceItem(
@@ -34,6 +37,7 @@ class ServiceCatalog {
       description: 'Apply for PAN, update details, or track application.',
       category: 'Identity & IDs',
       icon: Icons.credit_card_outlined,
+      link: 'https://www.protean-tinpan.com/services/pan/pan-index.html',
       keywords: ['pan', 'tax id', 'identity'],
     ),
     ServiceItem(
@@ -42,6 +46,7 @@ class ServiceCatalog {
       description: 'Apply for passport, renewal, and appointment info.',
       category: 'Identity & IDs',
       icon: Icons.travel_explore_outlined,
+      link: 'https://www.passportindia.gov.in',
       keywords: ['passport', 'travel', 'identity'],
     ),
     ServiceItem(
@@ -50,6 +55,7 @@ class ServiceCatalog {
       description: 'Check eligibility and apply for health coverage support.',
       category: 'Health & Welfare',
       icon: Icons.health_and_safety_outlined,
+      link: 'https://pmjay.gov.in',
       keywords: ['health', 'insurance', 'medical', 'welfare'],
     ),
     ServiceItem(
@@ -58,6 +64,7 @@ class ServiceCatalog {
       description: 'Apply, update, or check ration card service details.',
       category: 'Health & Welfare',
       icon: Icons.local_grocery_store_outlined,
+      link: 'https://nfsa.gov.in',
       keywords: ['ration', 'food', 'family', 'subsidy'],
     ),
     ServiceItem(
@@ -66,6 +73,7 @@ class ServiceCatalog {
       description: 'Find scholarships and track application requirements.',
       category: 'Education',
       icon: Icons.school_outlined,
+      link: 'https://scholarships.gov.in',
       keywords: ['scholarship', 'student', 'education', 'fees'],
     ),
     ServiceItem(
@@ -74,6 +82,7 @@ class ServiceCatalog {
       description: 'Apply for birth certificate or request corrections.',
       category: 'Certificates',
       icon: Icons.description_outlined,
+      link: 'https://crsorgi.gov.in',
       keywords: ['birth', 'certificate', 'child'],
     ),
     ServiceItem(
@@ -82,6 +91,7 @@ class ServiceCatalog {
       description: 'Get income certificate for schemes and applications.',
       category: 'Certificates',
       icon: Icons.receipt_long_outlined,
+      link: 'https://services.india.gov.in',
       keywords: ['income', 'certificate', 'proof'],
     ),
     ServiceItem(
@@ -90,6 +100,7 @@ class ServiceCatalog {
       description: 'Explore housing schemes and application guidance.',
       category: 'Housing & Utilities',
       icon: Icons.home_work_outlined,
+      link: 'https://pmaymis.gov.in',
       keywords: ['housing', 'home', 'scheme'],
     ),
     ServiceItem(
@@ -98,6 +109,7 @@ class ServiceCatalog {
       description: 'Bill support, new connection, and utility help.',
       category: 'Housing & Utilities',
       icon: Icons.bolt_outlined,
+      link: 'https://powermin.gov.in',
       keywords: ['electricity', 'utility', 'bill', 'water'],
     ),
     ServiceItem(
@@ -106,6 +118,7 @@ class ServiceCatalog {
       description: 'Discover employment and skill development programs.',
       category: 'Jobs & Skills',
       icon: Icons.work_outline,
+      link: 'https://www.ncs.gov.in',
       keywords: ['job', 'employment', 'skill', 'training'],
     ),
     ServiceItem(
@@ -114,6 +127,7 @@ class ServiceCatalog {
       description: 'Check pension schemes and application steps.',
       category: 'Taxes & Finance',
       icon: Icons.account_balance_outlined,
+      link: 'https://www.india.gov.in/topics/social-development/pension',
       keywords: ['pension', 'senior', 'finance'],
     ),
   ];
