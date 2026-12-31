@@ -1,1 +1,6 @@
 .DS_Store
+
+# Local release binaries
+apk/*.apk
+apk/*.aab
+Source-Code/build/
