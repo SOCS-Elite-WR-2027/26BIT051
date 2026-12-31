@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [14127eb] - 2026-12-31 13:15:45 IST
+
+- **Progression**: `d44e3e8` --> `14127eb`
+- **Old Commit Hash**: `d44e3e8`
+- **New Commit Hash**: `14127eb`
+- **Timestamp (IST)**: `2026-12-31 13:15:45 IST`
+- **Commit Message**: `feat(checklist): add checklist item model`
+
+### Progression Summary
+Added a ChecklistItem model for document checklist entries.
+Included fields for id, title, subtitle, completion state, and custom-item flag.
+Added map serialization helpers for local storage persistence.
+This model supports the upcoming interactive checklist feature.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [bd52656] - 2026-12-31 13:15:43 IST
 
 - **Progression**: `9993fc8` --> `bd52656`
