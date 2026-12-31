@@ -1,6 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
 import '../utils/responsive.dart';
+import '../widgets/gapora_logo.dart';
 import 'checklist_screen.dart';
 import 'gap_checker_screen.dart';
 import 'help_screen.dart';
@@ -86,16 +87,9 @@ class _AppShellState extends State<AppShell> {
                       ? NavigationRailLabelType.none
                       : NavigationRailLabelType.all,
                   extended: Responsive.isExpanded(context),
-                  leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: CircleAvatar(
-                      radius: 22,
-                      backgroundColor: theme.colorScheme.primaryContainer,
-                      child: Icon(
-                        Icons.shield_outlined,
-                        color: theme.colorScheme.onPrimaryContainer,
-                      ),
-                    ),
+                  leading: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: GaporaLogo(size: 44),
                   ),
                   destinations: [
                     for (final item in _items)
@@ -151,4 +145,3 @@ class _NavItem {
     required this.selectedIcon,
   });
 }
-

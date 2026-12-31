@@ -1,6 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
 import '../utils/responsive.dart';
+import '../widgets/gapora_logo.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/responsive_page.dart';
 
@@ -21,16 +22,10 @@ class HomeScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const GaporaLogo(size: 52, showWordmark: true),
+          const SizedBox(height: 10),
           Text(
-            'Gapora',
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Citizen assist — find government services and manage your documents in one place.',
+            'Find government services and manage your documents in one place.',
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -182,24 +177,7 @@ class _HeroCard extends StatelessWidget {
           ),
           if (!isCompact) const SizedBox(width: 20),
           if (!isCompact)
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [
-                    theme.colorScheme.primary.withValues(alpha: 0.25),
-                    theme.colorScheme.secondary.withValues(alpha: 0.25),
-                  ],
-                ),
-              ),
-              child: Icon(
-                Icons.shield_moon_rounded,
-                size: 56,
-                color: theme.colorScheme.primary,
-              ),
-            ),
+            const GaporaLogo(size: 96),
         ],
       ),
     );
@@ -305,4 +283,3 @@ class _InfoTile extends StatelessWidget {
     );
   }
 }
-
