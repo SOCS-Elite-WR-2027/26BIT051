@@ -1,6 +1,28 @@
-# Changelog
+﻿# Changelog
 
 All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+
+---
+
+## [6f845ff] - 2026-12-31 12:09:37 IST
+
+- **Progression**: `9942621` --> `6f845ff`
+- **Old Commit Hash**: `9942621`
+- **New Commit Hash**: `6f845ff`
+- **Timestamp (IST)**: 2026-12-31 12:09:37 IST
+- **Commit Message**: eat(app): bootstrap Gapora citizen assist shell
+
+### Progression Summary
+Rebranded the Source-Code Flutter app from RainWater Calculator to Gapora (com.example.gapora) with a clean lib/ folder structure.
+Added a responsive Material 3 shell with bottom navigation on phones and a navigation rail on wider screens.
+Implemented starter screens for Home, Services, Gap Check, Checklist, and Help aligned to the citizen-assist purpose.
+Applied a modern blue-green glass design and verified the app with flutter analyze (no issues) and flutter test (all passed).
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log).
+Their contents were not read or accessed, per repository safety instructions.
+Based on the commit scope, this change covers the Prompt 1 Gapora bootstrap in Source-Code (rename, new screens/widgets, theme, and tests).
+No keylogger log contents were compared or included in this report.
 
 ---
 
@@ -47,3 +69,4 @@ Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
 
 ---
+
