@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [047a656] - 2026-12-31 13:15:51 IST
+
+- **Progression**: `78358d9` --> `047a656`
+- **Old Commit Hash**: `78358d9`
+- **New Commit Hash**: `047a656`
+- **Timestamp (IST)**: `2026-12-31 13:15:51 IST`
+- **Commit Message**: `feat(services): add service details bottom sheet`
+
+### Progression Summary
+Enhanced the Services screen with tappable service cards and detail bottom sheets.
+The details view shows service category, description, and next-step guidance.
+Existing search and category filtering behavior was kept unchanged.
+This makes service discovery more useful without adding backend dependencies.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [5462599] - 2026-12-31 13:15:49 IST
 
 - **Progression**: `f1df427` --> `5462599`
