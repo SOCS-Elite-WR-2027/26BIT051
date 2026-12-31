@@ -71,7 +71,7 @@ class _AppShellState extends State<AppShell> {
         key: ValueKey('services-'),
         initialQuery: _servicesQuery,
       ),
-      const GapCheckerScreen(),
+      GapCheckerScreen(onOpenTab: (i) => _openTab(i)),
       const ChecklistScreen(),
       const HelpScreen(),
     ];
