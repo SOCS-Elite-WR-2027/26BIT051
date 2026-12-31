@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bbb0a6b] - 2026-12-31 14:42:56 IST
+
+- **Progression**: `3bc3336` --> `bbb0a6b`
+- **Old Commit Hash**: `3bc3336`
+- **New Commit Hash**: `bbb0a6b`
+- **Timestamp (IST)**: `2026-12-31 14:42:56 IST`
+- **Commit Message**: `style(nav): polish mobile bottom navigation bar`
+
+### Progression Summary
+Polished the mobile bottom navigation with a subtle glass-style container.
+Added soft border and shadow while keeping the bottom-nav position unchanged.
+Kept the responsive rail layout for wider screens intact.
+This improves visual consistency with the updated blue brand theme.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit only adjusts navigation styling and does not include keylogger logs.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [6905726] - 2026-12-31 14:42:41 IST
 
 - **Progression**: `4b411f3` --> `6905726`
