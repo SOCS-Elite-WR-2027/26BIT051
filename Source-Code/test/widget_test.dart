@@ -1,8 +1,15 @@
 ﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:gapora/app.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('Gapora splash then app shell renders main tabs', (tester) async {
     await tester.pumpWidget(const GaporaApp());
 
