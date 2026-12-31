@@ -17,6 +17,7 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _selectedIndex = 0;
+  String _servicesQuery = '';
 
   static const List<_NavItem> _items = [
     _NavItem(
@@ -46,22 +47,34 @@ class _AppShellState extends State<AppShell> {
     ),
   ];
 
-  static const List<Widget> _pages = [
-    HomeScreen(),
-    ServicesScreen(),
-    GapCheckerScreen(),
-    ChecklistScreen(),
-    HelpScreen(),
-  ];
-
   void _onSelect(int index) {
     setState(() => _selectedIndex = index);
+  }
+
+  void _openTab(int index, {String? servicesQuery}) {
+    setState(() {
+      _selectedIndex = index;
+      if (servicesQuery != null) {
+        _servicesQuery = servicesQuery;
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final useRail = !Responsive.isCompact(context);
     final theme = Theme.of(context);
+
+    final pages = <Widget>[
+      HomeScreen(onOpenTab: _openTab),
+      ServicesScreen(
+        key: ValueKey('services-'),
+        initialQuery: _servicesQuery,
+      ),
+      const GapCheckerScreen(),
+      const ChecklistScreen(),
+      const HelpScreen(),
+    ];
 
     return Scaffold(
       body: Container(
@@ -109,7 +122,7 @@ class _AppShellState extends State<AppShell> {
               Expanded(
                 child: IndexedStack(
                   index: _selectedIndex,
-                  children: _pages,
+                  children: pages,
                 ),
               ),
             ],

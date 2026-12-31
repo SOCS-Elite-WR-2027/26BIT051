@@ -1,198 +1,340 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../models/service_item.dart';
 import '../utils/responsive.dart';
 import '../widgets/gapora_logo.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/responsive_page.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  final void Function(int index, {String? servicesQuery})? onOpenTab;
+
+  const HomeScreen({super.key, this.onOpenTab});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _openServices([String? query]) {
+    widget.onOpenTab?.call(1, servicesQuery: query ?? _searchController.text);
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final width = MediaQuery.sizeOf(context).width;
-    final crossAxisCount = width >= 1024
+    final crossAxisCount = width >= 1100
         ? 4
-        : width >= 600
-            ? 2
+        : width >= 700
+            ? 4
             : 2;
+    final popular = ServiceCatalog.all.take(4).toList();
 
     return ResponsivePage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const GaporaLogo(size: 52, showWordmark: true),
-          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Expanded(child: GaporaLogo(size: 52, showWordmark: true)),
+              if (!Responsive.isCompact(context))
+                _StatusPill(label: 'Dashboard', icon: Icons.dashboard_outlined),
+            ],
+          ),
+          const SizedBox(height: 18),
           Text(
-            'Find government services and manage your documents in one place.',
+            'Welcome to your citizen dashboard',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Find government services, check gaps, and manage your documents in one place.',
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 24),
-          const _HeroCard(),
-          const SizedBox(height: 24),
-          Text(
-            'Quick access',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+          const SizedBox(height: 20),
+          GlassContainer(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: TextField(
+              controller: _searchController,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (value) => _openServices(value),
+              decoration: InputDecoration(
+                hintText: 'Search government services...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  tooltip: 'Search',
+                  onPressed: () => _openServices(),
+                  icon: const Icon(Icons.arrow_forward_rounded),
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                filled: false,
+              ),
             ),
           ),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: crossAxisCount,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: width < 600 ? 1.05 : 1.35,
-            children: const [
-              _QuickActionCard(
-                icon: Icons.grid_view_rounded,
-                title: 'Find services',
-                subtitle: 'Browse government services',
-              ),
-              _QuickActionCard(
-                icon: Icons.fact_check_rounded,
-                title: 'Gap checker',
-                subtitle: 'See what you may be missing',
-              ),
-              _QuickActionCard(
-                icon: Icons.checklist_rounded,
-                title: 'Checklist',
-                subtitle: 'Track required documents',
-              ),
-              _QuickActionCard(
-                icon: Icons.support_agent,
-                title: 'Get help',
-                subtitle: 'Guidance and support',
-              ),
-            ],
-          ),
           const SizedBox(height: 24),
-          Text(
-            'At a glance',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 12),
           LayoutBuilder(
             builder: (context, constraints) {
-              final wide = constraints.maxWidth >= 700;
-              final cards = const [
-                _InfoTile(
-                  icon: Icons.verified_user_outlined,
-                  title: 'Trusted guidance',
-                  body: 'Clear steps to help you access the right services.',
-                ),
-                _InfoTile(
-                  icon: Icons.folder_shared_outlined,
-                  title: 'Document ready',
-                  body: 'Keep track of documents you need for applications.',
-                ),
-              ];
+              final wide = constraints.maxWidth >= 900;
+              final hero = _DashboardHero(onExplore: () => _openServices(''));
+              final stats = const _DashboardStats();
               if (wide) {
                 return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: cards[0]),
+                    Expanded(flex: 3, child: hero),
                     const SizedBox(width: 12),
-                    Expanded(child: cards[1]),
+                    Expanded(flex: 2, child: stats),
                   ],
                 );
               }
               return Column(
                 children: [
-                  cards[0],
+                  hero,
                   const SizedBox(height: 12),
-                  cards[1],
+                  stats,
                 ],
               );
             },
           ),
+          const SizedBox(height: 24),
+          _SectionHeader(
+            title: 'Service shortcuts',
+            actionLabel: 'See all',
+            onAction: () => _openServices(''),
+          ),
+          const SizedBox(height: 12),
+          GridView.builder(
+            itemCount: 4,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: crossAxisCount,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              mainAxisExtent: 152,
+            ),
+            itemBuilder: (context, index) {
+              final items = [
+                _ShortcutCard(
+                  icon: Icons.grid_view_rounded,
+                  title: 'Find services',
+                  subtitle: 'Browse all services',
+                  color: theme.colorScheme.primary,
+                  onTap: () => _openServices(''),
+                ),
+                _ShortcutCard(
+                  icon: Icons.fact_check_rounded,
+                  title: 'Gap checker',
+                  subtitle: 'Check what you need',
+                  color: theme.colorScheme.secondary,
+                  onTap: () => widget.onOpenTab?.call(2),
+                ),
+                _ShortcutCard(
+                  icon: Icons.checklist_rounded,
+                  title: 'Checklist',
+                  subtitle: 'Track documents',
+                  color: const Color(0xFF2E9C8F),
+                  onTap: () => widget.onOpenTab?.call(3),
+                ),
+                _ShortcutCard(
+                  icon: Icons.support_agent,
+                  title: 'Get help',
+                  subtitle: 'Support & FAQs',
+                  color: const Color(0xFF3A8FB7),
+                  onTap: () => widget.onOpenTab?.call(4),
+                ),
+              ];
+              return items[index];
+            },
+          ),
+          const SizedBox(height: 24),
+          _SectionHeader(
+            title: 'Popular services',
+            actionLabel: 'Search',
+            onAction: () => _openServices(''),
+          ),
+          const SizedBox(height: 12),
+          for (final service in popular) ...[
+            GlassContainer(
+              padding: const EdgeInsets.all(14),
+              child: InkWell(
+                onTap: () => _openServices(service.title),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(service.icon, color: theme.colorScheme.primary),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            service.title,
+                            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            service.category,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
         ],
       ),
     );
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard();
+class _DashboardHero extends StatelessWidget {
+  final VoidCallback onExplore;
+  const _DashboardHero({required this.onExplore});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isCompact = Responsive.isCompact(context);
-
     return GlassContainer(
-      padding: EdgeInsets.all(isCompact ? 20 : 28),
-      child: Flex(
-        direction: isCompact ? Axis.vertical : Axis.horizontal,
+      padding: EdgeInsets.all(isCompact ? 20 : 24),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            flex: isCompact ? 0 : 1,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    'Citizen Assist',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  'Find the right support, faster.',
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Explore services, check gaps, and manage your document checklist with confidence.',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.arrow_forward_rounded),
-                  label: const Text('Explore services'),
-                ),
-              ],
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              'Citizen Assist',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-          if (!isCompact) const SizedBox(width: 20),
-          if (!isCompact)
-            const GaporaLogo(size: 96),
+          const SizedBox(height: 14),
+          Text(
+            'Your services, simplified.',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Search government services, spot missing documents, and stay ready.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: onExplore,
+            icon: const Icon(Icons.search),
+            label: const Text('Search services'),
+          ),
         ],
       ),
     );
   }
 }
 
-class _QuickActionCard extends StatelessWidget {
+class _DashboardStats extends StatelessWidget {
+  const _DashboardStats();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: const [
+        _StatCard(icon: Icons.grid_view_rounded, label: 'Services available', value: '12+'),
+        SizedBox(height: 12),
+        _StatCard(icon: Icons.check_circle_outline, label: 'Checklist items', value: '5'),
+        SizedBox(height: 12),
+        _StatCard(icon: Icons.verified_user_outlined, label: 'Guided support', value: '24/7'),
+      ],
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  const _StatCard({required this.icon, required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return GlassContainer(
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.secondary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: theme.colorScheme.secondary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
+          Text(value, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: theme.colorScheme.primary)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShortcutCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
+  final Color color;
+  final VoidCallback onTap;
 
-  const _QuickActionCard({
+  const _ShortcutCard({
     required this.icon,
     required this.title,
     required this.subtitle,
+    required this.color,
+    required this.onTap,
   });
 
   @override
@@ -200,84 +342,72 @@ class _QuickActionCard extends StatelessWidget {
     final theme = Theme.of(context);
     return GlassContainer(
       padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: color),
             ),
-            child: Icon(icon, color: theme.colorScheme.primary),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+            const SizedBox(height: 12),
+            Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: 4),
+            Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _InfoTile extends StatelessWidget {
-  final IconData icon;
+class _SectionHeader extends StatelessWidget {
   final String title;
-  final String body;
-
-  const _InfoTile({
-    required this.icon,
-    required this.title,
-    required this.body,
-  });
+  final String actionLabel;
+  final VoidCallback onAction;
+  const _SectionHeader({required this.title, required this.actionLabel, required this.onAction});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return GlassContainer(
-      padding: const EdgeInsets.all(18),
+    return Row(
+      children: [
+        Expanded(child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
+        TextButton(onPressed: onAction, child: Text(actionLabel)),
+      ],
+    );
+  }
+}
+
+class _StatusPill extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  const _StatusPill({required this.label, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primary.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.12)),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: theme.colorScheme.secondary, size: 28),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  body,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          Icon(icon, size: 16, color: theme.colorScheme.primary),
+          const SizedBox(width: 6),
+          Text(label, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
         ],
       ),
     );
