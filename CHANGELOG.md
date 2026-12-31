@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bd52656] - 2026-12-31 13:15:43 IST
+
+- **Progression**: `9993fc8` --> `bd52656`
+- **Old Commit Hash**: `9993fc8`
+- **New Commit Hash**: `bd52656`
+- **Timestamp (IST)**: `2026-12-31 13:15:43 IST`
+- **Commit Message**: `build(deps): add shared_preferences for local storage`
+
+### Progression Summary
+Added shared_preferences dependency to support local persistence in Gapora.
+Updated pubspec lockfile to capture the resolved dependency graph.
+This prepares the app for storing checklist progress on device.
+No existing UI behavior was changed by this dependency addition.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [6be1817] - 2026-12-31 12:35:28 IST
 
 - **Progression**: `240ee75` --> `6be1817`
