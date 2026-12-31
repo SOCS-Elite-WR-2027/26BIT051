@@ -4,51 +4,56 @@
 class GaporaLogo extends StatelessWidget {
   final double size;
   final bool showWordmark;
+  final bool imageOnly;
 
   const GaporaLogo({
     super.key,
     this.size = 44,
     this.showWordmark = false,
+    this.imageOnly = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final mark = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.30),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF0B7C86),
-            Color(0xFF1FA37A),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0B7C86).withValues(alpha: 0.28),
-            blurRadius: size * 0.35,
-            offset: Offset(0, size * 0.12),
-          ),
-        ],
-      ),
-      child: Center(
-        child: Text(
-          'G',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: size * 0.48,
-            fontWeight: FontWeight.w800,
-            height: 1,
-          ),
+    final mark = ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.18),
+      child: Container(
+        width: size,
+        height: size,
+        color: Colors.white,
+        padding: EdgeInsets.all(size * 0.06),
+        child: Image.asset(
+          'assets/images/gapora-logo.jpg',
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(size * 0.22),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF015C8B), Color(0xFF018CB7)],
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  'G',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: size * 0.48,
+                    fontWeight: FontWeight.w800,
+                    height: 1,
+                  ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
 
-    if (!showWordmark) return mark;
+    if (!showWordmark || imageOnly) return mark;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
