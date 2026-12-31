@@ -1,5 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
+import '../core/language/language_scope.dart';
 import '../utils/responsive.dart';
 import '../widgets/gapora_logo.dart';
 import 'checklist_screen.dart';
@@ -19,34 +20,6 @@ class _AppShellState extends State<AppShell> {
   int _selectedIndex = 0;
   String _servicesQuery = '';
 
-  static const List<_NavItem> _items = [
-    _NavItem(
-      label: 'Home',
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
-    ),
-    _NavItem(
-      label: 'Services',
-      icon: Icons.grid_view_outlined,
-      selectedIcon: Icons.grid_view_rounded,
-    ),
-    _NavItem(
-      label: 'Gap Check',
-      icon: Icons.fact_check_outlined,
-      selectedIcon: Icons.fact_check_rounded,
-    ),
-    _NavItem(
-      label: 'Checklist',
-      icon: Icons.checklist_outlined,
-      selectedIcon: Icons.checklist_rounded,
-    ),
-    _NavItem(
-      label: 'Help',
-      icon: Icons.support_agent_outlined,
-      selectedIcon: Icons.support_agent,
-    ),
-  ];
-
   void _onSelect(int index) {
     setState(() => _selectedIndex = index);
   }
@@ -64,6 +37,15 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final useRail = !Responsive.isCompact(context);
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
+
+    final items = [
+      _NavItem(label: lang.t('home'), icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
+      _NavItem(label: lang.t('services'), icon: Icons.grid_view_outlined, selectedIcon: Icons.grid_view_rounded),
+      _NavItem(label: lang.t('gap_check'), icon: Icons.fact_check_outlined, selectedIcon: Icons.fact_check_rounded),
+      _NavItem(label: lang.t('checklist'), icon: Icons.checklist_outlined, selectedIcon: Icons.checklist_rounded),
+      _NavItem(label: lang.t('help'), icon: Icons.support_agent_outlined, selectedIcon: Icons.support_agent),
+    ];
 
     final pages = <Widget>[
       HomeScreen(onOpenTab: _openTab),
@@ -105,7 +87,7 @@ class _AppShellState extends State<AppShell> {
                     child: GaporaLogo(size: 44),
                   ),
                   destinations: [
-                    for (final item in _items)
+                    for (final item in items)
                       NavigationRailDestination(
                         icon: Icon(item.icon),
                         selectedIcon: Icon(item.selectedIcon),
@@ -135,7 +117,7 @@ class _AppShellState extends State<AppShell> {
               selectedIndex: _selectedIndex,
               onDestinationSelected: _onSelect,
               destinations: [
-                for (final item in _items)
+                for (final item in items)
                   NavigationDestination(
                     icon: Icon(item.icon),
                     selectedIcon: Icon(item.selectedIcon),

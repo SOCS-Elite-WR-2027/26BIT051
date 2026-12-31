@@ -1,5 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
+import '../core/language/app_language.dart';
+import '../core/language/language_scope.dart';
 import '../models/service_item.dart';
 import '../utils/responsive.dart';
 import '../widgets/gapora_logo.dart';
@@ -31,11 +33,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
     final width = MediaQuery.sizeOf(context).width;
     final crossAxisCount = width >= 1100
         ? 4
         : width >= 700
-            ? 4
+            ? 2
             : 2;
     final popular = ServiceCatalog.all.take(4).toList();
 
@@ -47,13 +50,15 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Expanded(child: GaporaLogo(size: 52, showWordmark: true)),
-              if (!Responsive.isCompact(context))
-                _StatusPill(label: 'Dashboard', icon: Icons.dashboard_outlined),
+              _LanguageToggle(
+                isTamil: lang.isTamil,
+                onChanged: (isTamil) => lang.setLanguage(isTamil ? AppLanguage.ta : AppLanguage.en),
+              ),
             ],
           ),
           const SizedBox(height: 18),
           Text(
-            'Welcome to your citizen dashboard',
+            lang.t('welcome_dashboard'),
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
               color: theme.colorScheme.onSurface,
@@ -61,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Find government services, check gaps, and manage your documents in one place.',
+            lang.t('welcome_subtitle'),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -74,10 +79,10 @@ class _HomeScreenState extends State<HomeScreen> {
               textInputAction: TextInputAction.search,
               onSubmitted: (value) => _openServices(value),
               decoration: InputDecoration(
-                hintText: 'Search government services...',
+                hintText: lang.t('search_services_hint'),
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
-                  tooltip: 'Search',
+                  tooltip: lang.t('search'),
                   onPressed: () => _openServices(),
                   icon: const Icon(Icons.arrow_forward_rounded),
                 ),
@@ -93,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
             builder: (context, constraints) {
               final wide = constraints.maxWidth >= 900;
               final hero = _DashboardHero(onExplore: () => _openServices(''));
-              final stats = const _DashboardStats();
+              final stats = _DashboardStats(lang: lang);
               if (wide) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,8 +120,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 24),
           _SectionHeader(
-            title: 'Service shortcuts',
-            actionLabel: 'See all',
+            title: lang.t('service_shortcuts'),
+            actionLabel: lang.t('see_all'),
             onAction: () => _openServices(''),
           ),
           const SizedBox(height: 12),
@@ -134,29 +139,29 @@ class _HomeScreenState extends State<HomeScreen> {
               final items = [
                 _ShortcutCard(
                   icon: Icons.grid_view_rounded,
-                  title: 'Find services',
-                  subtitle: 'Browse all services',
+                  title: lang.t('find_services'),
+                  subtitle: lang.t('browse_all_services'),
                   color: theme.colorScheme.primary,
                   onTap: () => _openServices(''),
                 ),
                 _ShortcutCard(
                   icon: Icons.fact_check_rounded,
-                  title: 'Gap checker',
-                  subtitle: 'Check what you need',
+                  title: lang.t('gap_checker'),
+                  subtitle: lang.t('check_what_you_need'),
                   color: theme.colorScheme.secondary,
                   onTap: () => widget.onOpenTab?.call(2),
                 ),
                 _ShortcutCard(
                   icon: Icons.checklist_rounded,
-                  title: 'Checklist',
-                  subtitle: 'Track documents',
+                  title: lang.t('checklist'),
+                  subtitle: lang.t('track_documents'),
                   color: const Color(0xFF2E9C8F),
                   onTap: () => widget.onOpenTab?.call(3),
                 ),
                 _ShortcutCard(
                   icon: Icons.support_agent,
-                  title: 'Get help',
-                  subtitle: 'Support & FAQs',
+                  title: lang.t('get_help'),
+                  subtitle: lang.t('support_faqs'),
                   color: const Color(0xFF3A8FB7),
                   onTap: () => widget.onOpenTab?.call(4),
                 ),
@@ -166,8 +171,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 24),
           _SectionHeader(
-            title: 'Popular services',
-            actionLabel: 'Search',
+            title: lang.t('popular_services'),
+            actionLabel: lang.t('search'),
             onAction: () => _openServices(''),
           ),
           const SizedBox(height: 12),
@@ -219,6 +224,58 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+class _LanguageToggle extends StatelessWidget {
+  final bool isTamil;
+  final ValueChanged<bool> onChanged;
+  const _LanguageToggle({required this.isTamil, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return GlassContainer(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      borderRadius: BorderRadius.circular(999),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _LangChip(label: 'EN', selected: !isTamil, onTap: () => onChanged(false), theme: theme),
+          _LangChip(label: 'தமிழ்', selected: isTamil, onTap: () => onChanged(true), theme: theme),
+        ],
+      ),
+    );
+  }
+}
+
+class _LangChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final ThemeData theme;
+  const _LangChip({required this.label, required this.selected, required this.onTap, required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? theme.colorScheme.primary.withValues(alpha: 0.14) : Colors.transparent,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: selected ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _DashboardHero extends StatelessWidget {
   final VoidCallback onExplore;
   const _DashboardHero({required this.onExplore});
@@ -226,6 +283,7 @@ class _DashboardHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
     final isCompact = Responsive.isCompact(context);
     return GlassContainer(
       padding: EdgeInsets.all(isCompact ? 20 : 24),
@@ -239,7 +297,7 @@ class _DashboardHero extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              'Citizen Assist',
+              lang.t('citizen_assist'),
               style: theme.textTheme.labelMedium?.copyWith(
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.w700,
@@ -248,14 +306,14 @@ class _DashboardHero extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            'Your services, simplified.',
+            lang.t('your_services_simplified'),
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Search government services, spot missing documents, and stay ready.',
+            lang.t('hero_body'),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -264,7 +322,7 @@ class _DashboardHero extends StatelessWidget {
           FilledButton.icon(
             onPressed: onExplore,
             icon: const Icon(Icons.search),
-            label: const Text('Search services'),
+            label: Text(lang.t('search_services')),
           ),
         ],
       ),
@@ -273,17 +331,18 @@ class _DashboardHero extends StatelessWidget {
 }
 
 class _DashboardStats extends StatelessWidget {
-  const _DashboardStats();
+  final dynamic lang;
+  const _DashboardStats({required this.lang});
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: const [
-        _StatCard(icon: Icons.grid_view_rounded, label: 'Services available', value: '12+'),
-        SizedBox(height: 12),
-        _StatCard(icon: Icons.check_circle_outline, label: 'Checklist items', value: '5'),
-        SizedBox(height: 12),
-        _StatCard(icon: Icons.verified_user_outlined, label: 'Guided support', value: '24/7'),
+      children: [
+        _StatCard(icon: Icons.grid_view_rounded, label: lang.t('services_available'), value: '12+'),
+        const SizedBox(height: 12),
+        _StatCard(icon: Icons.check_circle_outline, label: lang.t('checklist_items'), value: '5'),
+        const SizedBox(height: 12),
+        _StatCard(icon: Icons.verified_user_outlined, label: lang.t('guided_support'), value: '24/7'),
       ],
     );
   }
@@ -350,18 +409,25 @@ class _ShortcutCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: color),
+              child: Icon(icon, color: color, size: 22),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
             const SizedBox(height: 4),
-            Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
+            Flexible(
+              child: Text(
+                subtitle,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
       ),
@@ -383,33 +449,6 @@ class _SectionHeader extends StatelessWidget {
         Expanded(child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
         TextButton(onPressed: onAction, child: Text(actionLabel)),
       ],
-    );
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  const _StatusPill({required this.label, required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.12)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: theme.colorScheme.primary),
-          const SizedBox(width: 6),
-          Text(label, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
-        ],
-      ),
     );
   }
 }

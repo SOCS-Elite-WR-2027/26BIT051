@@ -1,46 +1,51 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
+import '../core/language/language_scope.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/responsive_page.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
-  static const List<_FaqItem> _faqs = [
-    _FaqItem(
-      question: 'What is Gapora?',
-      answer:
-          'Gapora is a citizen assist app that helps you find government services and manage the documents you need.',
-    ),
-    _FaqItem(
-      question: 'How does Gap Checker work?',
-      answer:
-          'Gap Checker will guide you through a few questions and point out services or documents you may be missing.',
-    ),
-    _FaqItem(
-      question: 'Can I track my documents?',
-      answer:
-          'Yes. The Checklist tab is designed to help you track required documents. Interactive features will be added next.',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
+
+    final faqs = <_Faq>[
+      _Faq(
+        q: lang.isTamil ? 'கேப்போரா என்றால் என்ன?' : 'What is Gapora?',
+        a: lang.isTamil
+            ? 'கேப்போரா என்பது அரசு சேவைகளை கண்டறியவும் ஆவணங்களை நிர்வகிக்கவும் உதவும் குடிமக்கள் உதவி செயலி.'
+            : 'Gapora is a citizen assist app that helps you find government services and manage the documents you need.',
+      ),
+      _Faq(
+        q: lang.isTamil ? 'குறைபாடு சரிபார்ப்பு எப்படி செயல்படும்?' : 'How does Gap Checker work?',
+        a: lang.isTamil
+            ? 'சில கேள்விகளுக்கு பதிலளித்தால், உங்களுக்கு குறையும் சேவைகள்/ஆவணங்களை காட்டும்.'
+            : 'Gap Checker guides you through a few questions and points out services or documents you may be missing.',
+      ),
+      _Faq(
+        q: lang.isTamil ? 'ஆவணங்களை கண்காணிக்க முடியுமா?' : 'Can I track my documents?',
+        a: lang.isTamil
+            ? 'ஆம். ஆவண பட்டியல் தாவலில் உங்கள் ஆவணங்களை குறிக்கவும் சேமிக்கவும் முடியும்.'
+            : 'Yes. The Checklist tab lets you track required documents and saves your progress locally.',
+      ),
+    ];
 
     return ResponsivePage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Help',
+            lang.t('help_title'),
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Guidance and support for using Gapora.',
+            lang.t('help_sub'),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -68,14 +73,14 @@ class HelpScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Need assistance?',
+                        lang.t('need_assistance'),
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Browse common questions below. More support options can be added in the next prompt.',
+                        lang.t('need_assistance_body'),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -88,13 +93,13 @@ class HelpScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Frequently asked questions',
+            lang.t('faq_title'),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
-          for (final faq in _faqs) ...[
+          for (final faq in faqs) ...[
             GlassContainer(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Theme(
@@ -103,7 +108,7 @@ class HelpScreen extends StatelessWidget {
                   tilePadding: const EdgeInsets.symmetric(horizontal: 12),
                   childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
                   title: Text(
-                    faq.question,
+                    faq.q,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -112,7 +117,7 @@ class HelpScreen extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        faq.answer,
+                        faq.a,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -130,10 +135,8 @@ class HelpScreen extends StatelessWidget {
   }
 }
 
-class _FaqItem {
-  final String question;
-  final String answer;
-
-  const _FaqItem({required this.question, required this.answer});
+class _Faq {
+  final String q;
+  final String a;
+  const _Faq({required this.q, required this.a});
 }
-

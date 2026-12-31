@@ -1,5 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
+import '../core/language/language_scope.dart';
 import '../models/checklist_item.dart';
 import '../services/checklist_storage.dart';
 import '../widgets/glass_container.dart';
@@ -53,31 +54,32 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
   }
 
   Future<void> _addItem() async {
+    final lang = LanguageScope.of(context);
     final titleController = TextEditingController();
     final noteController = TextEditingController();
     final result = await showDialog<bool>(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Add document'),
+          title: Text(lang.t('add_document')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: titleController,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Document name',
-                  hintText: 'e.g. Voter ID',
+                decoration: InputDecoration(
+                  labelText: lang.isTamil ? 'ஆவண பெயர்' : 'Document name',
+                  hintText: lang.isTamil ? 'எ.கா. வாக்காளர் அட்டை' : 'e.g. Voter ID',
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: noteController,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Note (optional)',
-                  hintText: 'Why you need it',
+                decoration: InputDecoration(
+                  labelText: lang.isTamil ? 'குறிப்பு (விருப்பம்)' : 'Note (optional)',
+                  hintText: lang.isTamil ? 'ஏன் தேவை' : 'Why you need it',
                 ),
               ),
             ],
@@ -85,11 +87,11 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(lang.isTamil ? 'ரத்து' : 'Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Add'),
+              child: Text(lang.isTamil ? 'சேர்' : 'Add'),
             ),
           ],
         );
@@ -103,7 +105,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     final item = ChecklistItem(
       id: 'custom-',
       title: title,
-      subtitle: note.isEmpty ? 'Custom document' : note,
+      subtitle: note.isEmpty ? (lang.isTamil ? 'தனிப்பயன் ஆவணம்' : 'Custom document') : note,
       isCustom: true,
     );
     setState(() {
@@ -113,14 +115,15 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
   }
 
   Future<void> _resetDefaults() async {
+    final lang = LanguageScope.of(context);
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset checklist?'),
-        content: const Text('This will restore the default document list and remove custom items.'),
+        title: Text(lang.isTamil ? 'பட்டியலை மீட்டமைக்கவா?' : 'Reset checklist?'),
+        content: Text(lang.isTamil ? 'இது இயல்புநிலை பட்டியலை மீட்டமைக்கும்.' : 'This will restore the default document list and remove custom items.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reset')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(lang.isTamil ? 'ரத்து' : 'Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(lang.t('reset_defaults'))),
         ],
       ),
     );
@@ -134,6 +137,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = LanguageScope.watch(context);
     final doneCount = _items.where((e) => e.done).length;
     final total = _items.length;
     final progress = total == 0 ? 0.0 : doneCount / total;
@@ -146,14 +150,14 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Checklist',
+                  lang.t('checklist_title'),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
               IconButton(
-                tooltip: 'Reset to defaults',
+                tooltip: lang.t('reset_defaults'),
                 onPressed: _loading ? null : _resetDefaults,
                 icon: const Icon(Icons.restart_alt_rounded),
               ),
@@ -161,7 +165,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Manage the documents you need for government services.',
+            lang.t('checklist_sub'),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -178,11 +182,11 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        '$doneCount of $total documents ready',
+                        ' /  ',
                         style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
-                    Text('${(progress * 100).round()}%',
+                    Text('%',
                         style: theme.textTheme.labelLarge?.copyWith(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w700,
@@ -234,7 +238,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                     ),
                     if (item.isCustom)
                       IconButton(
-                        tooltip: 'Remove',
+                        tooltip: lang.isTamil ? 'நீக்கு' : 'Remove',
                         onPressed: () => _deleteItem(item),
                         icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
                       ),
@@ -249,7 +253,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
               child: OutlinedButton.icon(
                 onPressed: _addItem,
                 icon: const Icon(Icons.add),
-                label: const Text('Add document'),
+                label: Text(lang.t('add_document')),
               ),
             ),
           ],
