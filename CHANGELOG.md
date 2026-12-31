@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f556e5a] - 2026-12-31 12:24:06 IST
+
+- **Progression**: `db591c5` --> `f556e5a`
+- **Old Commit Hash**: `db591c5`
+- **New Commit Hash**: `f556e5a`
+- **Timestamp (IST)**: 2026-12-31 12:24:06 IST
+- **Commit Message**: eat(ui): add Gapora logo to splash and header
+
+### Progression Summary
+Added a reusable Gapora logo widget and placed it in the Home header and wide-screen navigation rail.
+Created an in-app splash screen that shows the Gapora logo before opening the main app shell.
+Updated Android launch splash backgrounds with branded blue-green colors and centered launcher icon.
+Adjusted routing and tests so the app starts at splash and then renders the main tabs.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit is limited to Prompt 4 logo/splash/header UI changes in Source-Code.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [399f5a7] - 2026-12-31 12:17:57 IST
 
 - **Progression**: `b654ca6` --> `399f5a7`
