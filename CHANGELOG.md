@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [baad911] - 2026-12-31 13:15:53 IST
+
+- **Progression**: `4ede6b1` --> `baad911`
+- **Old Commit Hash**: `4ede6b1`
+- **New Commit Hash**: `baad911`
+- **Timestamp (IST)**: `2026-12-31 13:15:53 IST`
+- **Commit Message**: `fix(android): simplify kotlin build config for release build`
+
+### Progression Summary
+Removed an incompatible kotlin compilerOptions block from Android build config.
+This fixes the release APK Gradle build failure in the current project setup.
+Java compile compatibility settings remain configured for JVM 17.
+The release APK build completes successfully after this change.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [594fd77] - 2026-12-31 13:15:52 IST
 
 - **Progression**: `814b1cf` --> `594fd77`
