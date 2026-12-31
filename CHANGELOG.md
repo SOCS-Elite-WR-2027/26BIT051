@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7d1455f] - 2026-12-31 13:15:55 IST
+
+- **Progression**: `ca5535e` --> `7d1455f`
+- **Old Commit Hash**: `ca5535e`
+- **New Commit Hash**: `7d1455f`
+- **Timestamp (IST)**: `2026-12-31 13:15:55 IST`
+- **Commit Message**: `docs(apk): record release apk build output`
+
+### Progression Summary
+Updated apk/README.md with the latest local Gapora release build details.
+Recorded app version, output filename, and build command for reference.
+Kept the note that APK binaries are not committed unless explicitly requested.
+This documents the release artifact without adding binary files to git.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [cced0f8] - 2026-12-31 13:15:54 IST
 
 - **Progression**: `a662ecf` --> `cced0f8`
