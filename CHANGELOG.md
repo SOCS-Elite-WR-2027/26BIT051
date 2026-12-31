@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fe5d0b0] - 2026-12-31 13:15:46 IST
+
+- **Progression**: `a917609` --> `fe5d0b0`
+- **Old Commit Hash**: `a917609`
+- **New Commit Hash**: `fe5d0b0`
+- **Timestamp (IST)**: `2026-12-31 13:15:46 IST`
+- **Commit Message**: `feat(checklist): add local checklist storage service`
+
+### Progression Summary
+Added a ChecklistStorage service using shared_preferences for local persistence.
+Defined default document checklist items for citizen-assist onboarding.
+Implemented safe load/save handling with fallback to defaults on errors.
+This enables checklist progress to persist across app sessions.
+
+### Keylogger Report
+Untracked keylogger log files exist in setup/keylogger/Windows/logs/ (including 2026-12-31__11-36-15.log, 2026-12-31__11-48-13.log, 2026-12-31__12-00-00.log, 2026-12-31__13-01-52.log).
+Their contents were not read or accessed, per repository safety instructions.
+This commit was created during the local finalization pass and does not include keylogger log files.
+No keylogger log contents were compared or included in this report.
+
+---
+
 ## [14127eb] - 2026-12-31 13:15:45 IST
 
 - **Progression**: `d44e3e8` --> `14127eb`
